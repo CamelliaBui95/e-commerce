@@ -53,14 +53,8 @@ public class ProductImageController {
     public ResponseEntity<Void> uploadProductImage(
             @Parameter(content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = ProductImageMetadata.class))) @RequestPart ProductImageMetadata metadata,
             @RequestPart MultipartFile image) {
-        Path imagesDir = Paths.get(productImagesDir).toAbsolutePath().normalize();
-
-        String imageName = metadata.imageName() != null ? metadata.imageName() : image.getOriginalFilename();
-        Path imagePath = imagesDir.resolve(imageName).normalize();
-
         try {
-            Files.copy(image.getInputStream(), imagePath, StandardCopyOption.REPLACE_EXISTING);
-
+            String imageName = productImageService.writeImage(productImagesDir, image);
             Product product = productService.findByPublicId(metadata.productId());
             product.setImageName(imageName);
 
@@ -69,7 +63,6 @@ public class ProductImageController {
         } catch (IOException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
-
     }
 
     @GetMapping
