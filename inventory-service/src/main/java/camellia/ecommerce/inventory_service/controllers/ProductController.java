@@ -6,10 +6,14 @@ import org.springframework.web.server.ResponseStatusException;
 
 import camellia.ecommerce.inventory_service.dtos.CreateProductReq;
 import camellia.ecommerce.inventory_service.dtos.ProductDto;
+import camellia.ecommerce.inventory_service.dtos.ProductImageMetadata;
 import camellia.ecommerce.inventory_service.dtos.ProductSearchQuery;
 import camellia.ecommerce.inventory_service.entities.Product;
 import camellia.ecommerce.inventory_service.mappers.ProductMapper;
 import camellia.ecommerce.inventory_service.services.ProductService;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -61,7 +65,8 @@ public class ProductController {
     // }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<ProductDto> create(@RequestPart("product") CreateProductReq req,
+    public ResponseEntity<ProductDto> create(
+            @Parameter(content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, schema = @Schema(implementation = CreateProductReq.class))) @RequestPart("product") CreateProductReq req,
             @RequestPart("image") MultipartFile image) {
 
         Product product;

@@ -25,6 +25,13 @@ export interface ProductSearchQuery {
   category?: Category
 }
 
-export interface ProductSearchResponse {
+export interface CreateProductReq {
+  name: string
+  stock: number
+  price: number
+  category: Category
+}
+
+export interface ProductSearchRes {
   content: Product[]
 }
