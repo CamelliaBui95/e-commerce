@@ -19,6 +19,7 @@ const category = ref<Category>(Category.OTHER)
 
 const imageFile = ref<File | null>(null)
 const imageUrl = ref<string>('')
+const imageInput = ref<HTMLInputElement | null>(null)
 
 const isSubmitting = ref(false)
 const error = ref<string>('')
@@ -34,6 +35,9 @@ function clearPreview() {
 function removeImage() {
   clearPreview()
   imageFile.value = null
+  if (imageInput.value) {
+    imageInput.value.value = ''
+  }
 }
 
 function selectImage(e: Event) {
