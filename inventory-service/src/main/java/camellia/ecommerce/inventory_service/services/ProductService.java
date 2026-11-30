@@ -58,7 +58,9 @@ public class ProductService {
         newProduct.setNumberInStock(req.stock());
         newProduct.setImageName(productImageName);
 
-        return newProduct;
+        Product savedProduct = save(newProduct);
+
+        return savedProduct;
     }
 
     public Page<Product> search(ProductSearchQuery query) {
