@@ -107,54 +107,71 @@ function resetProductFields() {
 onUnmounted(clearPreview)
 </script>
 <template>
-  <form @submit.prevent="handleSubmit">
-    <fieldset :disabled="isSubmitting">
-      <legend>Create a product</legend>
+  <div>
+    <h2>Create a product</h2>
+    <form @submit.prevent="handleSubmit">
+      <fieldset :disabled="isSubmitting">
+        <label for="product-name">Name</label>
+        <input id="product-name" v-model.trim="name" required />
 
-      <label for="product-name">Name</label>
-      <input id="product-name" v-model.trim="name" required />
+        <label for="product-stock">Stock</label>
+        <input id="product-stock" v-model.number="stock" type="number" min="0" step="1" required />
 
-      <label for="product-stock">Stock</label>
-      <input id="product-stock" v-model.number="stock" type="number" min="0" step="1" required />
+        <label for="product-price">Price</label>
+        <input
+          id="product-price"
+          v-model.number="price"
+          type="number"
+          min="0"
+          step="0.01"
+          required
+        />
 
-      <label for="product-price">Price</label>
-      <input id="product-price" v-model.number="price" type="number" min="0" step="0.01" required />
+        <label for="product-category">Category</label>
+        <select id="product-category" v-model="category">
+          <option v-for="cat in categories" :key="cat" :value="cat">
+            {{ cat }}
+          </option>
+        </select>
 
-      <label for="product-category">Category</label>
-      <select id="product-category" v-model="category">
-        <option v-for="cat in categories" :key="cat" :value="cat">
-          {{ cat }}
-        </option>
-      </select>
+        <label for="product-image">Image</label>
+        <input
+          id="product-image"
+          ref="imageInput"
+          type="file"
+          accept="image/*"
+          required
+          @change="selectImage"
+        />
 
-      <label for="product-image">Image</label>
-      <input
-        id="product-image"
-        ref="imageInput"
-        type="file"
-        accept="image/*"
-        required
-        @change="selectImage"
-      />
+        <img v-if="imageUrl" :src="imageUrl" alt="Product preview" />
 
-      <img v-if="imageUrl" :src="imageUrl" alt="Product preview" />
+        <button v-if="imageUrl" type="button" @click="removeImage">Remove image</button>
 
-      <button v-if="imageUrl" type="button" @click="removeImage">Remove image</button>
+        <button type="submit">
+          {{ isSubmitting ? 'Creating…' : 'Create product' }}
+        </button>
+      </fieldset>
 
-      <button type="submit">
-        {{ isSubmitting ? 'Creating…' : 'Create product' }}
-      </button>
-    </fieldset>
-
-    <p v-if="error" role="alert">{{ error }}</p>
-    <p v-if="success" role="status">{{ success }}</p>
-  </form>
+      <p v-if="error" role="alert">{{ error }}</p>
+      <p v-if="success" role="status">{{ success }}</p>
+    </form>
+  </div>
 </template>
 
 <style scoped>
+div {
+  max-height: 50%;
+}
+
+h2 {
+  margin: 0 0 0.2rem 0;
+}
+
 fieldset {
   display: grid;
   gap: 12px;
+  min-width: 400px;
   max-width: 800px;
 }
 

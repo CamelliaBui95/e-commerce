@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import CreateProductForm from './components/CreateProductForm.vue'
-import ProductCard from './components/ProductCard.vue'
 import { Category, type Product } from './types/product.ts'
+import ProductList from './components/ProductList.vue'
 
 const products = ref<Product[]>([
   {
@@ -90,11 +90,7 @@ const products = ref<Product[]>([
 
 <template>
   <div class="container">
-    <ul>
-      <li v-for="product in products" :key="product.id">
-        <ProductCard :product="product" />
-      </li>
-    </ul>
+    <ProductList :products="products" />
     <CreateProductForm />
   </div>
 </template>
@@ -104,13 +100,9 @@ const products = ref<Product[]>([
   max-height: 100vh;
   width: 100%;
   overflow-y: auto;
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: auto auto;
   align-items: center;
   justify-content: center;
-}
-
-li {
-  list-style: none;
 }
 </style>

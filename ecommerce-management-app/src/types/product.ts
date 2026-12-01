@@ -9,7 +9,7 @@ export enum Category {
 }
 
 export interface Product {
-  id?: string
+  id: string
   name: string | null
   stock: number | null
   price: number | null
