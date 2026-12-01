@@ -1,21 +1,31 @@
 <script setup lang="ts">
 import CreateProductForm from './components/CreateProductForm.vue'
+import ProductCard from './components/ProductCard.vue'
 </script>
 
 <template>
-  <CreateProductForm />
+  <div class="container">
+    <ul>
+      <li>
+        <ProductCard />
+      </li>
+    </ul>
+    <CreateProductForm />
+  </div>
 </template>
 
 <style scoped>
-body {
-  margin: 0 auto;
-}
 .container {
   max-height: 100vh;
+  width: 100%;
   overflow-y: auto;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
+}
+
+li {
+  list-style: none;
 }
 </style>

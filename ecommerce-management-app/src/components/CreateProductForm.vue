@@ -155,7 +155,7 @@ onUnmounted(clearPreview)
 fieldset {
   display: grid;
   gap: 12px;
-  max-width: 400px;
+  max-width: 800px;
 }
 
 img {
