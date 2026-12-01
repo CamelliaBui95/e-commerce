@@ -24,7 +24,7 @@ export async function searchProducts(
   }
 
   const queryString = params.toString()
-  const url = `${API_BASE_URL}${PRODUCTS_PATH}/search${queryString && queryString}`
+  const url = `${API_BASE_URL}${PRODUCTS_PATH}/search?${queryString && queryString}`
 
   const res = await fetch(url)
 

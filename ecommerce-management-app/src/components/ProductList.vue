@@ -8,7 +8,6 @@ defineProps<{
 </script>
 <template>
   <div class="product-list">
-    <h2>Product List</h2>
     <ul>
       <li v-for="product in products" :key="product.id">
         <ProductCard :product="product" />
@@ -21,7 +20,7 @@ defineProps<{
 .product-list {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  min-height: 0;
+  min-height: 50%;
   max-height: 50%;
 }
 
@@ -36,7 +35,6 @@ ul {
   padding: 0;
   margin: 0;
   overflow: auto;
-  min-height: 0;
 }
 li {
   list-style: none;

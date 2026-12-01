@@ -22,7 +22,7 @@ export interface ProductSearchQuery {
   pageNumber?: number
   pageSize?: number
   name?: string
-  category?: Category
+  category?: Category | null
 }
 
 export interface CreateProductReq {

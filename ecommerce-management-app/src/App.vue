@@ -1,102 +1,84 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import CreateProductForm from './components/CreateProductForm.vue'
-import { Category, type Product } from './types/product.ts'
+import { Category, type ProductSearchQuery, type Product } from './types/product.ts'
 import ProductList from './components/ProductList.vue'
+import { searchProducts } from './api/inventoryApi.ts'
 
-const products = ref<Product[]>([
-  {
-    id: '550e8400-e29b-41d4-a716-446655440001',
-    name: 'Classic Cotton T-Shirt',
-    price: 24.99,
-    stock: 45,
-    category: Category.CLOTHING,
-    created_at: '2026-11-20T09:00:00+01:00',
+const categories: Category[] = [
+  Category.ACCESSORIES,
+  Category.CLOTHING,
+  Category.ELECTRONICS,
+  Category.HOME,
+  Category.TOYS,
+  Category.OTHER,
+  Category.ALL,
+]
+
+const products = ref<Product[]>([])
+
+const query = ref<ProductSearchQuery>({
+  name: '',
+  category: Category.ALL,
+})
+
+const error = ref<string>('')
+
+watch(
+  query,
+  (newQuery) => {
+    const searchQuery: ProductSearchQuery = {
+      ...newQuery,
+      category: newQuery.category === Category.ALL ? null : newQuery.category,
+    }
+    const search = async () => {
+      try {
+        const rs = await searchProducts(searchQuery)
+        products.value = rs.content
+      } catch (err) {
+        error.value = err instanceof Error ? err.message : 'Unable to load products'
+      }
+    }
+
+    search()
   },
-  {
-    id: '550e8400-e29b-41d4-a716-446655440002',
-    name: 'Wireless Headphones',
-    price: 89.99,
-    stock: 12,
-    category: Category.ELECTRONICS,
-    created_at: '2026-11-21T10:30:00+01:00',
-  },
-  {
-    id: '550e8400-e29b-41d4-a716-446655440003',
-    name: 'Woodland Bear Stacking Toy',
-    price: 19.99,
-    stock: 28,
-    category: Category.TOYS,
-    created_at: '2026-11-22T14:15:00+01:00',
-  },
-  {
-    id: '550e8400-e29b-41d4-a716-446655440004',
-    name: 'Speckled Ceramic Mug',
-    price: 12.5,
-    stock: 60,
-    category: Category.HOME,
-    created_at: '2026-11-23T08:45:00+01:00',
-  },
-  {
-    id: '550e8400-e29b-41d4-a716-446655440005',
-    name: 'Minimalist Leather Backpack',
-    price: 74.9,
-    stock: 8,
-    category: Category.ACCESSORIES,
-    created_at: '2026-11-24T11:00:00+01:00',
-  },
-  {
-    id: '550e8400-e29b-41d4-a716-446655440006',
-    name: 'Linen Summer Shirt',
-    price: 39.99,
-    stock: 0,
-    category: Category.CLOTHING,
-    created_at: '2026-11-25T16:20:00+01:00',
-  },
-  {
-    id: '550e8400-e29b-41d4-a716-446655440007',
-    name: 'Portable Bluetooth Speaker',
-    price: 49.99,
-    stock: 17,
-    category: Category.ELECTRONICS,
-    created_at: '2026-11-26T13:10:00+01:00',
-  },
-  {
-    id: '550e8400-e29b-41d4-a716-446655440008',
-    name: 'Sandalwood and Vanilla Candle',
-    price: 18,
-    stock: 35,
-    category: Category.HOME,
-    created_at: '2026-11-27T09:40:00+01:00',
-  },
-  {
-    id: '550e8400-e29b-41d4-a716-446655440009',
-    name: 'Wooden Animal Puzzle',
-    price: 16.5,
-    stock: 3,
-    category: Category.TOYS,
-    created_at: '2026-11-28T15:00:00+01:00',
-  },
-  {
-    id: '550e8400-e29b-41d4-a716-446655440010',
-    name: 'Recycled Paper Notebook',
-    price: 7.99,
-    stock: 100,
-    category: Category.OTHER,
-    created_at: '2026-11-29T10:25:00+01:00',
-  },
-])
+  { deep: true, immediate: true },
+)
 </script>
 
 <template>
+  <div class="search-bar"></div>
   <div class="container">
-    <ProductList :products="products" />
+    <div>
+      <!-- TODO: add pagination and extract search bar into a component -->
+      <fieldset>
+        <div>
+          <label for="search">Search</label>
+          <input
+            type="search"
+            id="search"
+            v-model="query.name"
+            placeholder="Enter a product name"
+          />
+        </div>
+        <div>
+          <label for="search-category">Category</label>
+          <select id="search-category" v-model="query.category">
+            <option v-for="cat in categories" :key="cat" :value="cat">
+              {{ cat }}
+            </option>
+          </select>
+        </div>
+      </fieldset>
+      <ProductList :products="products" />
+    </div>
     <CreateProductForm />
   </div>
 </template>
 
 <style scoped>
 .container {
+  min-height: 100vh;
   max-height: 100vh;
   width: 100%;
   overflow-y: auto;
@@ -104,5 +86,14 @@ const products = ref<Product[]>([
   grid-template-columns: auto auto;
   align-items: center;
   justify-content: center;
+}
+
+label {
+  margin-right: 0.5rem;
+}
+
+fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
 }
 </style>
