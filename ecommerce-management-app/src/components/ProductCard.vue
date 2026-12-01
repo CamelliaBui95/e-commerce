@@ -1,13 +1,19 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import type { Product } from '@/types/product'
+
+defineProps<{
+  product: Product
+}>()
+</script>
 <template>
   <div class="product-card">
     <img />
     <div class="product-description">
-      <h3>Product Name</h3>
-      <p>Price: 29.99 euros</p>
-      <p>Stock: 20</p>
-      <p>Category: Toy</p>
-      <p>Created at: 01/12/2026</p>
+      <h3>{{ product.name }}</h3>
+      <p>Price: {{ product.price }} euros</p>
+      <p>Stock: {{ product.stock }}</p>
+      <p>Category: {{ product.category }}</p>
+      <p>Created at: {{ product.created_at }}</p>
     </div>
   </div>
 </template>
